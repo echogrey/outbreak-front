@@ -1,47 +1,118 @@
 <!doctype html>
 <html lang="zh-Hans">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#141a1d">
-<title>灰烬前线 · ASH FRONT</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ffad42' d='M0 40 22 4h7L8 40zm13 0L31 10l17 30H37l-6-10-6 10z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="ui.css">
-</head>
-<body>
-<header>
-<div class="logo"><svg viewBox="0 0 54 44"><path d="M0 40 22 3h8L9 40zm14 0L33 8l19 32H41l-8-13-8 13z"/></svg><b>灰烬前线<small>ASH FRONT</small></b></div>
-<div id="stats">
-<span class="blue" title="晶体"><i data-i="gem"></i><b id="money"></b><em>晶体</em></span>
-<span title="人口"><i data-i="people"></i><b id="pop"></b><em>人口</em></span>
-<span class="red" title="增援倒计时"><i data-i="wave"></i><em id="wave"></em><b id="time"></b></span>
-</div>
-<div class="buttons"><button id="speed" title="切换游戏速度">1×</button><button id="sound" title="音效" aria-label="开关音效"></button><button id="help" title="作战手册" aria-label="作战手册" data-i="book"></button><button id="pause" title="暂停菜单 (Esc)" aria-label="暂停菜单" data-i="pause"></button></div>
-</header>
-<main>
-<section id="field">
-<canvas id="map" aria-label="作战地图"></canvas>
-<div id="mission"><small>行动 01　 /　 灰港禁区</small><strong><i data-i="aim"></i><span id="goal"></span></strong></div>
-<div id="zoom"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button><button id="home" data-i="home" title="返回基地 (Space)" aria-label="返回基地"></button></div>
-<div id="toast" role="status"></div>
-<div id="lobby">
-<div class="choose"><button id="prev" aria-label="上一阵营">‹</button><div><b id="side"></b><small id="trait"></small></div><button id="next" aria-label="下一阵营">›</button></div>
-<button id="start" class="primary">开始行动 <i data-i="arrow"></i></button>
-</div>
-<div id="play" hidden><button id="all"><i data-i="people"></i>全选部队 <kbd>F</kbd></button><button id="stop">驻守 <kbd>S</kbd></button><button id="mode">框选</button><button id="cancel" hidden>取消</button></div>
-<div id="tip"></div>
-</section>
-<aside>
-<div id="radar"><canvas id="mini" aria-label="战术小地图"></canvas><span>N ↑</span></div>
-<div class="bar"><i data-i="radio"></i><strong id="panel">指挥中心</strong><small id="faction"></small></div>
-<div id="deck">
-<div class="rack"><h3>部队生产</h3><div class="grid" id="army"></div></div>
-<div class="rack"><h3>基地建设</h3><div class="grid" id="base"></div></div>
-</div>
-<button id="skill"><i data-i="cross"></i><b></b><small></small></button>
-</aside>
-</main>
-<dialog id="dialog"><small>ASH FRONT　 //　 FIELD COMMAND</small><h1></h1><article></article><footer></footer></dialog>
-<script type="module" src="app.js"></script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#141a1d" />
+    <title>灰烬前线 · ASH FRONT</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ffad42' d='M0 40 22 4h7L8 40zm13 0L31 10l17 30H37l-6-10-6 10z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 54 44">
+          <path d="M0 40 22 3h8L9 40zm14 0L33 8l19 32H41l-8-13-8 13z" /></svg
+        ><b>灰烬前线<small>ASH FRONT</small></b>
+      </div>
+      <div id="stats">
+        <span class="blue" title="晶体"
+          ><i data-i="gem"></i><b id="money"></b><em>晶体</em></span
+        >
+        <span title="人口"
+          ><i data-i="people"></i><b id="pop"></b><em>人口</em></span
+        >
+        <span class="red" title="增援倒计时"
+          ><i data-i="wave"></i><em id="wave"></em><b id="time"></b
+        ></span>
+      </div>
+      <div class="buttons">
+        <button id="speed" title="切换游戏速度">1×</button
+        ><button id="sound" title="音效" aria-label="开关音效"></button
+        ><button
+          id="help"
+          title="作战手册"
+          aria-label="作战手册"
+          data-i="book"
+        ></button
+        ><button
+          id="pause"
+          title="暂停菜单 (Esc)"
+          aria-label="暂停菜单"
+          data-i="pause"
+        ></button>
+      </div>
+    </header>
+    <main>
+      <section id="field">
+        <canvas id="map" aria-label="作战地图"></canvas>
+        <div id="mission">
+          <small>行动 01　 /　 灰港禁区</small
+          ><strong><i data-i="aim"></i><span id="goal"></span></strong>
+        </div>
+        <div id="zoom">
+          <button id="plus" aria-label="放大">+</button
+          ><button id="minus" aria-label="缩小">−</button
+          ><button
+            id="home"
+            data-i="home"
+            title="返回基地 (Space)"
+            aria-label="返回基地"
+          ></button>
+        </div>
+        <div id="toast" role="status"></div>
+        <div id="lobby">
+          <div class="choose">
+            <button id="prev" aria-label="上一阵营">‹</button>
+            <div><b id="side"></b><small id="trait"></small></div>
+            <button id="next" aria-label="下一阵营">›</button>
+          </div>
+          <button id="start" class="primary">
+            开始行动 <i data-i="arrow"></i>
+          </button>
+        </div>
+        <div id="play" hidden>
+          <button id="all"><i data-i="people"></i>全选部队 <kbd>F</kbd></button
+          ><button id="stop">驻守 <kbd>S</kbd></button
+          ><button id="mode">框选</button
+          ><button id="cancel" hidden>取消</button>
+        </div>
+        <div id="tip"></div>
+      </section>
+      <aside>
+        <div id="radar">
+          <canvas id="mini" aria-label="战术小地图"></canvas><span>N ↑</span>
+        </div>
+        <div class="bar">
+          <i data-i="radio"></i><strong id="panel">指挥中心</strong
+          ><small id="faction"></small>
+        </div>
+        <div id="deck">
+          <div class="rack">
+            <h3>部队生产</h3>
+            <div class="grid" id="army"></div>
+          </div>
+          <div class="rack">
+            <h3>基地建设</h3>
+            <div class="grid" id="base"></div>
+          </div>
+        </div>
+        <button id="skill"><i data-i="cross"></i><b></b><small></small></button>
+      </aside>
+    </main>
+    <dialog id="dialog">
+      <small>ASH FRONT　 //　 FIELD COMMAND</small>
+      <h1></h1>
+      <article></article>
+      <footer></footer>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
