@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c1417" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>灰烬前线 · 零时隔离 · 第 19 轮试玩</title>
+    <style>
+      #loader{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#25363b,#080e12 76%);color:#e5eceb;font:14px system-ui}
+      #loader[hidden]{display:none}#loader section{width:min(370px,82vw)}
+      #loader b{font-size:24px;letter-spacing:3px}#loader small{color:#ffcb66;letter-spacing:3px;display:block;margin-bottom:14px}
+      #loader progress{width:100%;height:8px;accent-color:#ffc360;display:block;margin:22px 0 10px}
+      #loader output{float:right;color:#ffd17c;font:16px monospace}#loader button{margin-top:18px;color:#ffc565;background:#16212a;border:1px solid;padding:9px 20px}
+    </style>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="loader" role="status" aria-live="polite">
+      <section><small>ASH FRONT　 /　 07</small><b>断潮港</b>
+      <progress max="100" value="0"></progress><output>0%</output><span>正在连接战区…</span>
+      <div><button hidden onclick="location.reload()">重新加载</button></div></section>
+    </div>
+    <script>
+      (() => {
+        const box=document.getElementById('loader'),bar=box.querySelector('progress'),caption=box.querySelector('span'),retry=box.querySelector('button');
+        let timer,failed=false;
+        window.loadingScreen=(text,percent,fail=false)=>{
+          if(failed)return;
+          clearTimeout(timer);
+          box.hidden=!text;
+          if(!text)return;
+          caption.textContent=text;
+          failed=fail;
+          retry.hidden=!fail;
+          if(percent==null)bar.removeAttribute('value');else bar.value=percent;
+          box.querySelector('output').textContent=percent==null?'':percent+'%';
+          if(!fail)timer=setTimeout(()=>{caption.textContent=text+' · 等待较久，可重试';retry.hidden=false},15000)
+        };
+        loadingScreen('加载界面与游戏程序…',0);
+        window.addEventListener('error',e=>{
+          if(!box.hidden&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'||e.error))loadingScreen('游戏程序未能载入，请检查网络或更换浏览器。',null,true)
+        },true);
+      })()
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <main id="menu">
+      <header>
+        <span class="brand">◢◢　ASH FRONT　 /　03</span
+        ><button data-action="mute">声音开</button>
+      </header>
+      <section id="intro">
+        <small>隔 离 区　07　　 /　　 断 潮 港</small>
+        <h1>灰烬前线</h1>
+        <div class="subtitle">零 时 隔 离 <span>ZERO HOUR　/　R19</span></div>
+        <div id="teams"></div>
+        <div id="options">
+          <label>敌方<select id="rival"></select></label
+          ><label
+            >难度<select id="level">
+              <option>新兵</option>
+              <option>标准</option>
+            </select></label
+          >
+        </div>
+        <div class="row">
+          <button class="gold" data-action="start">进入战区　　 ⟶</button
+          ><button id="resume" data-action="resume">继续</button
+          ><button data-action="atlas">作战档案</button>
+        </div>
+        <button class="mutationLink" data-action="morphPit">感染群落 · 查看两座新模型 ↗</button><div id="error"></div>
+      </section>
+      <footer>
+        单人遭遇战　 /　消灭敌方核心　
+        <a href="https://outbreak.mission-july.com/">余烬协议 2.0 ↗</a>
+      </footer>
+    </main>
+    <main id="battle" hidden>
+      <section id="field">
+        <canvas id="scene"></canvas><canvas id="hud"></canvas>
+        <div id="objective"></div>
+        <div id="warning" data-action="danger"></div>
+        <div id="hint"></div>
+        <div id="messages"></div>
+        <div id="controls">
+          <button data-action="all">全军 F</button
+          ><button data-action="drag" title="切换左键拖图">拖图</button><button data-action="edges" title="指针靠近战场边缘时移动">边滚</button><button data-action="box">框选</button
+          ><button data-action="lanes">分路</button><button data-action="go">进攻</button
+          ><button data-action="hold">驻守</button
+          ><button data-action="home">基地 H</button
+          ><button data-action="in">＋</button
+          ><button data-action="out">－</button>
+        </div>
+        <div id="map">
+          <canvas id="radar" width="320" height="220"></canvas>
+        </div>
+        <div id="tip" hidden></div>
+      </section>
+      <header id="bar">
+        <span class="brand">◢◢　断潮港</span>
+        <div id="metrics"></div>
+        <button data-action="mute"></button
+        ><button data-action="pause">Ⅱ　菜单</button>
+      </header>
+      <aside>
+        <div id="identity"></div>
+        <div id="guide"></div>
+        <div id="departments" hidden></div><div id="cards"></div>
+        <div id="focus"></div>
+        <div id="orders"></div>
+      </aside>
+    </main>
+    <dialog id="modal"></dialog>
+    <script src="main.js"></script>
+  </body>
+</html>
