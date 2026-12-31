@@ -8,7 +8,7 @@
     />
     <meta name="theme-color" content="#0c1417" />
     <meta name="robots" content="noindex,nofollow" />
-    <title>灰烬前线 · 零时隔离 · 第 28 轮试玩</title>
+    <title>灰烬前线 · 零时隔离 · 第 29 轮试玩</title>
     <style>
       #loader{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#25363b,#080e12 76%);color:#e5eceb;font:14px system-ui}
       #loader[hidden]{display:none}#loader section{width:min(370px,82vw)}
@@ -46,14 +46,20 @@
         },true);
       })()
     </script>
-    <link rel="stylesheet" href="../review28/style.css" />
+    <link rel="stylesheet" href="../review29/style.css" />
     <main id="menu">
       <header>
         <span class="brand">◢◢　ASH FRONT　 /　03</span
         ><button data-action="mute">声音开</button>
       </header>
       <section id="intro">
-        <small>隔 离 区　07　　 /　　 断 潮 港</small>
+        <div class="row"><label class="districtPick">战区
+          <select id="district">
+            <option value="port">07　断潮港</option>
+            <option value="sails">08　悉尼 · 碎帆湾</option>
+          </select>
+        </label><button data-action="recon">战区预览</button></div>
+        <div id="mapTip" aria-live="polite">双桥争夺 · 北站侦察，南站增收，中渡运兵。</div>
         <h1>灰烬前线</h1>
         <div class="subtitle">零 时 隔 离 <span>ZERO HOUR　/　R19</span></div>
         <div id="teams"></div>
@@ -114,6 +120,6 @@
       </aside>
     </main>
     <dialog id="modal"></dialog>
-    <script src="../review28/main.js"></script>
+    <script src="../review29/main.js"></script>
   </body>
 </html>
